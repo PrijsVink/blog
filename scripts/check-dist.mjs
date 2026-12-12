@@ -3,12 +3,14 @@
 //  2. nothing is loaded from another server (scripts, styles, images,
 //     fonts, iframes): the privacy page promises no third-party requests.
 //     Plain links (<a href>) to other sites are fine.
-//  3. every page has a <title>, a meta description and lang="nl".
+//  3. every page has a <title>, a meta description and lang="en"
+//     (the blog is in English for now; change LANG when that changes).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = '/blog/';
+const LANG = 'en';
 const errors = [];
 
 function htmlFiles(dir) {
@@ -53,7 +55,7 @@ for (const file of pages) {
 	}
 	if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${page}: missing <title>`);
 	if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${page}: missing meta description`);
-	if (!/<html lang="nl"/.test(html)) errors.push(`${page}: <html> should have lang="nl"`);
+	if (!html.includes(`<html lang="${LANG}"`)) errors.push(`${page}: <html> should have lang="${LANG}"`);
 }
 
 if (errors.length) {

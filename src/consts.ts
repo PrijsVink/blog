@@ -2,7 +2,7 @@
 
 export const SITE_TITLE = 'PrijsVink Blog';
 export const SITE_DESCRIPTION =
-	'Tips, aanbiedingen en uitleg over supermarktprijzen in Nederland, van PrijsVink.';
+	'Tips, deals and explainers about supermarket prices in the Netherlands, from PrijsVink.';
 export const MAIN_SITE = 'https://prijsvink.xyz/';
 
 /** A path inside the blog, with the /blog base: url('melk/') -> '/blog/melk/'. */
