@@ -7,7 +7,11 @@ site of the PrijsVink organization, under the main site's custom domain).
 npm install
 npm run dev      # http://localhost:4321/blog/
 npm run build    # -> dist/
+npm test         # astro check + build + scripts/check-dist.mjs
 ```
+
+CI (`.github/workflows/deploy.yml`) runs `npm test` on every pull request
+and push; pushes to `main` that pass are deployed to GitHub Pages.
 
 ## Writing a post
 
@@ -25,7 +29,7 @@ Tekst...
 ```
 
 The file name becomes the URL: `https://prijsvink.xyz/blog/mijn-post/`.
-Push to `main` and `.github/workflows/deploy.yml` publishes it.
+Push to `main`: CI tests it and publishes it.
 
 ## Rules
 
