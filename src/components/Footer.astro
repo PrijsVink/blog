@@ -1,0 +1,22 @@
+---
+import { MAIN_SITE } from '../consts';
+const today = new Date();
+---
+
+<footer>
+	&copy; {today.getFullYear()} PrijsVink ·
+	<a href={MAIN_SITE}>Prijzen vergelijken</a> ·
+	<a href={`${MAIN_SITE}privacy/`}>Privacy</a> ·
+	Geen cookies, geen trackers
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 6em 1em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+	footer a {
+		color: rgb(var(--gray-dark));
+	}
+</style>
