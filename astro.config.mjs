@@ -7,8 +7,10 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	// Served by GitHub Pages as a project site of the PrijsVink organization,
-	// under the main site's custom domain: https://prijsvink.xyz/blog/
-	site: 'https://prijsvink.xyz',
+	// under the main site's custom domain: https://www.prijsvink.xyz/blog/
+	// (www is the address GitHub Pages serves; prijsvink.xyz redirects to it,
+	// so canonical URLs and the sitemap use www).
+	site: 'https://www.prijsvink.xyz',
 	base: '/blog',
 	trailingSlash: 'always',
 	integrations: [mdx(), sitemap()],

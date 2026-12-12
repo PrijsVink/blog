@@ -29,7 +29,7 @@ The big pack looks like the better deal, but per kilo it costs more.
 
 ## How PrijsVink helps
 
-On [PrijsVink](https://prijsvink.xyz/) you search for a product and see the
+On [PrijsVink](https://www.prijsvink.xyz/) you search for a product and see the
 prices of ten Dutch supermarkets side by side, including the price per kilo
 and running deals. The home page shows the biggest discounts of the moment,
 updated every day.

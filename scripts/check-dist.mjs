@@ -38,7 +38,7 @@ for (const file of pages) {
 
 	for (const [, tag, attr, value] of html.matchAll(/<(\w+)\b[^>]*?\s(href|src)="([^"]*)"/g)) {
 		const isAnchor = tag === 'a';
-		const isMetaLink = /^https:\/\/prijsvink\.xyz\//.test(value) && tag === 'link'; // canonical, rss
+		const isMetaLink = /^https:\/\/www\.prijsvink\.xyz\//.test(value) && tag === 'link'; // canonical, rss
 		if (/^(https?:)?\/\//.test(value)) {
 			if (!isAnchor && !isMetaLink) errors.push(`${page}: <${tag} ${attr}> loads from another server: ${value}`);
 			continue;

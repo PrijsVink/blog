@@ -1,6 +1,6 @@
 # PrijsVink Blog
 
-Astro blog served at <https://prijsvink.xyz/blog/> (GitHub Pages project
+Astro blog served at <https://www.prijsvink.xyz/blog/> (GitHub Pages project
 site of the PrijsVink organization, under the main site's custom domain).
 
 ```bash
@@ -28,7 +28,7 @@ heroImage: '../../assets/mijn-afbeelding.jpg'   # optional
 Text...
 ```
 
-The file name becomes the URL: `https://prijsvink.xyz/blog/mijn-post/`.
+The file name becomes the URL: `https://www.prijsvink.xyz/blog/mijn-post/`.
 Push to `main`: CI tests it and publishes it.
 
 ## Rules

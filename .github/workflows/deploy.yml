@@ -1,6 +1,6 @@
 # Test the blog on every pull request and push; deploy main to GitHub Pages
 # (Settings > Pages > Source: GitHub Actions). As a project site of the
-# PrijsVink organization it is served at https://prijsvink.xyz/blog/.
+# PrijsVink organization it is served at https://www.prijsvink.xyz/blog/.
 name: ci
 
 on:
