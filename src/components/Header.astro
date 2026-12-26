@@ -1,13 +1,17 @@
 ---
 import { MAIN_SITE, SITE_TITLE, url } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+import SiteMenu from './SiteMenu.astro';
 ---
 
 <header>
 	<nav>
-		<h2>
-			<a href={url()}>{SITE_TITLE}</a>
-		</h2>
+		<div class="start">
+			<SiteMenu />
+			<h2>
+				<a href={url()}>{SITE_TITLE}</a>
+			</h2>
+		</div>
 		<div class="internal-links">
 			<HeaderLink href={url()}>Blog</HeaderLink>
 			<a class="cta" href={MAIN_SITE}>Compare prices</a>
@@ -29,6 +33,11 @@ import HeaderLink from './HeaderLink.astro';
 	h2 a.active {
 		text-decoration: none;
 	}
+	.start {
+		display: flex;
+		align-items: center;
+		gap: 0.75em;
+	}
 	nav {
 		display: flex;
 		align-items: center;
@@ -48,5 +57,17 @@ import HeaderLink from './HeaderLink.astro';
 	nav a.cta {
 		color: var(--accent);
 		font-weight: 700;
+	}
+	h2 a {
+		white-space: nowrap;
+	}
+	/* On small screens the menu has these links. */
+	@media (max-width: 600px) {
+		.internal-links {
+			display: none;
+		}
+		header {
+			padding: 0.6em 1em;
+		}
 	}
 </style>
