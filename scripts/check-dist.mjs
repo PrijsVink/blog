@@ -3,14 +3,17 @@
 //  2. nothing is loaded from another server (scripts, styles, images,
 //     fonts, iframes): the privacy page promises no third-party requests.
 //     Plain links (<a href>) to other sites are fine.
-//  3. every page has a <title>, a meta description and lang="en"
-//     (the blog is in English for now; change LANG when that changes).
+//  3. every page has a <title>, a meta description and the lang of its
+//     language folder: zh-hans/ -> lang="zh-Hans", zh-hant/ -> lang="zh-Hant",
+//     everything else lang="en".
+//  4. a page with hreflang alternates lists itself, and every alternate exists.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = '/blog/';
-const LANG = 'en';
+const LANG_OF_FOLDER = { 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' };
+const SITE = 'https://www.prijsvink.xyz';
 const errors = [];
 
 function htmlFiles(dir) {
@@ -55,7 +58,21 @@ for (const file of pages) {
 	}
 	if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${page}: missing <title>`);
 	if (!/<meta name="description" content="[^"]+"/.test(html)) errors.push(`${page}: missing meta description`);
-	if (!html.includes(`<html lang="${LANG}"`)) errors.push(`${page}: <html> should have lang="${LANG}"`);
+	const lang = LANG_OF_FOLDER[page.split('/')[0]] ?? 'en';
+	if (!html.includes(`<html lang="${lang}"`)) errors.push(`${page}: <html> should have lang="${lang}"`);
+
+	const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+	if (alternates.length > 0) {
+		const self = `${SITE}${BASE}${page.replace(/index\.html$/, '')}`;
+		const own = alternates.find(([, l]) => l === lang);
+		if (!own || own[2] !== self) errors.push(`${page}: hreflang="${lang}" should point to the page itself (${self})`);
+		if (!alternates.some(([, l]) => l === 'x-default')) errors.push(`${page}: hreflang alternates without x-default`);
+		for (const [, l, href] of alternates) {
+			if (!href.startsWith(SITE) || !existsInDist(href.slice(SITE.length))) {
+				errors.push(`${page}: hreflang="${l}" points to a missing page: ${href}`);
+			}
+		}
+	}
 }
 
 if (errors.length) {

@@ -1,7 +1,17 @@
 ---
-import { MAIN_SITE, SITE_TITLE, url } from '../consts';
+import { MAIN_SITE } from '../consts';
+import { TEXT, localePath, pageLocale, type Locale } from '../i18n';
 import HeaderLink from './HeaderLink.astro';
+import LangSwitch from './LangSwitch.astro';
 import SiteMenu from './SiteMenu.astro';
+
+interface Props {
+	alternates?: Partial<Record<Locale, string>>;
+}
+
+const { alternates } = Astro.props;
+const locale = pageLocale(Astro.currentLocale);
+const t = TEXT[locale];
 ---
 
 <header>
@@ -9,12 +19,15 @@ import SiteMenu from './SiteMenu.astro';
 		<div class="start">
 			<SiteMenu />
 			<h2>
-				<a href={url()}>{SITE_TITLE}</a>
+				<a href={localePath(locale)}>{t.siteTitle}</a>
 			</h2>
 		</div>
-		<div class="internal-links">
-			<HeaderLink href={url()}>Blog</HeaderLink>
-			<a class="cta" href={MAIN_SITE}>Compare prices</a>
+		<div class="end">
+			<div class="internal-links">
+				<HeaderLink href={localePath(locale)}>{t.blog}</HeaderLink>
+				<a class="cta" href={MAIN_SITE}>{t.comparePrices}</a>
+			</div>
+			<LangSwitch alternates={alternates} />
 		</div>
 	</nav>
 </header>
@@ -33,7 +46,8 @@ import SiteMenu from './SiteMenu.astro';
 	h2 a.active {
 		text-decoration: none;
 	}
-	.start {
+	.start,
+	.end {
 		display: flex;
 		align-items: center;
 		gap: 0.75em;
@@ -67,7 +81,23 @@ import SiteMenu from './SiteMenu.astro';
 			display: none;
 		}
 		header {
-			padding: 0.6em 1em;
+			padding: 0.6em 0.75em;
+		}
+		nav,
+		.start {
+			gap: 0.5em;
+		}
+		/* Room for the language switch: the title gives way first. */
+		.start,
+		h2 {
+			min-width: 0;
+		}
+		h2 {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		h2 a {
+			padding: 0.5em 0.25em;
 		}
 	}
 </style>

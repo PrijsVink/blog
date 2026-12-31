@@ -13,7 +13,22 @@ export default defineConfig({
 	site: 'https://www.prijsvink.xyz',
 	base: '/blog',
 	trailingSlash: 'always',
-	integrations: [mdx(), sitemap()],
+	// English keeps the plain URLs (/blog/<post>/); the Chinese translations
+	// are under /blog/zh-hans/ and /blog/zh-hant/. See src/i18n.ts.
+	i18n: {
+		locales: ['en', 'zh-hans', 'zh-hant'],
+		defaultLocale: 'en',
+		routing: { prefixDefaultLocale: false },
+	},
+	integrations: [
+		mdx(),
+		sitemap({
+			i18n: {
+				defaultLocale: 'en',
+				locales: { en: 'en', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' },
+			},
+		}),
+	],
 	fonts: [
 		{
 			provider: fontProviders.local(),

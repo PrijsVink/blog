@@ -1,4 +1,6 @@
 ---
+import { DATE_LOCALE, pageLocale } from '../i18n';
+
 interface Props {
 	date: Date;
 }
@@ -7,7 +9,7 @@ const { date } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-GB', {
+	{date.toLocaleDateString(DATE_LOCALE[pageLocale(Astro.currentLocale)], {
 		year: 'numeric',
 		month: 'short',
 		day: 'numeric',

@@ -5,15 +5,21 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { LANG_TAG, TEXT, pageLocale, type Locale } from '../i18n';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	/** This post in every language it exists in. */
+	alternates?: Partial<Record<Locale, string>>;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, alternates } = Astro.props;
+const locale = pageLocale(Astro.currentLocale);
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang={LANG_TAG[locale]}>
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} alternates={alternates} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -56,7 +62,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 	</head>
 
 	<body>
-		<Header />
+		<Header alternates={alternates} />
 		<main>
 			<article>
 				<div class="hero-image">
@@ -68,7 +74,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 							<FormattedDate date={pubDate} />
 							{updatedDate && (
 								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
+									{TEXT[locale].lastUpdated} <FormattedDate date={updatedDate} />
 								</div>
 							)}
 						</div>

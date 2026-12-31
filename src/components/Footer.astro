@@ -1,13 +1,15 @@
 ---
 import { MAIN_SITE } from '../consts';
+import { TEXT, pageLocale } from '../i18n';
 const today = new Date();
+const t = TEXT[pageLocale(Astro.currentLocale)];
 ---
 
 <footer>
 	&copy; {today.getFullYear()} PrijsVink ·
-	<a href={MAIN_SITE}>Compare prices</a> ·
-	<a href={`${MAIN_SITE}privacy/`}>Privacy</a> ·
-	No cookies, no trackers
+	<a href={MAIN_SITE}>{t.comparePrices}</a> ·
+	<a href={`${MAIN_SITE}privacy/`}>{t.privacy}</a> ·
+	{t.footerNote}
 </footer>
 <style>
 	footer {

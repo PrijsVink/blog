@@ -1,28 +1,25 @@
 ---
-// The side menu of www.prijsvink.xyz, for the blog. Keep the links in step
-// with SiteMenu.jsx in the PrijsVink/prijsvink.github.io repo.
+// The side menu of www.prijsvink.xyz, for the blog. The links and their
+// texts are in src/i18n.ts (menuLinks); keep them in step with SiteMenu.jsx
+// in the PrijsVink/prijsvink.github.io repo.
 import { MAIN_SITE } from '../consts';
+import { TEXT, menuLinks, pageLocale } from '../i18n';
 
 const site = MAIN_SITE.replace(/\/$/, '');
-const links = [
-	{ href: `${site}/`, icon: '🔍', label: 'Compare prices' },
-	{ href: `${site}/bon/`, icon: '🧾', label: 'Check your receipt' },
-	{ href: `${site}/route/`, icon: '🗺️', label: 'Shopping route', beta: true },
-	{ href: `${site}/tanken/`, icon: '⛽', label: 'Fuel prices', beta: true },
-	{ href: `${site}/raad/`, icon: '🎯', label: 'Guess the price' },
-	{ href: `${site}/blog/`, icon: '📰', label: 'Blog', current: true },
-];
+const locale = pageLocale(Astro.currentLocale);
+const t = TEXT[locale];
+const links = menuLinks(locale);
 ---
 
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu">
 	<span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-	<span>Menu</span>
+	<span>{t.menu}</span>
 </button>
 <div class="menu-overlay" aria-hidden="true"></div>
-<nav id="site-menu" class="menu-panel" aria-label="Main menu" aria-hidden="true" inert>
+<nav id="site-menu" class="menu-panel" aria-label={t.mainMenu} aria-hidden="true" inert>
 	<div class="menu-head">
 		<a href={`${site}/`} class="menu-brand">PrijsVink</a>
-		<button type="button" class="menu-close" aria-label="Close menu">×</button>
+		<button type="button" class="menu-close" aria-label={t.closeMenu}>×</button>
 	</div>
 	<ul>
 		{
@@ -38,9 +35,9 @@ const links = [
 		}
 	</ul>
 	<div class="menu-foot">
-		<a href={`${site}/privacy/`}>Privacy</a>
+		<a href={`${site}/privacy/`}>{t.privacy}</a>
 		<span aria-hidden="true"> · </span>
-		<span>No trackers</span>
+		<span>{t.noTrackers}</span>
 	</div>
 </nav>
 
@@ -104,6 +101,7 @@ const links = [
 		font: inherit;
 		font-size: 0.85em;
 		font-weight: 700;
+		white-space: nowrap;
 		cursor: pointer;
 	}
 	.menu-toggle:hover {

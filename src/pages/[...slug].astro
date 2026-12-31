@@ -1,20 +1,25 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BlogPost from '../layouts/BlogPost.astro';
+import { type Post, postAlternates, postPath } from '../posts';
+import { url } from '../consts';
 
+// Every post in every language: src/content/blog/<post>.md -> /blog/<post>/,
+// src/content/blog/zh-hans/<post>.md -> /blog/zh-hans/<post>/ (the id
+// already has the language folder).
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
+		params: { slug: postPath(post).slice(url().length).replace(/\/$/, '') },
+		props: { post, alternates: postAlternates(post, posts) },
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+type Props = { post: Post; alternates: ReturnType<typeof postAlternates> };
 
-const post = Astro.props;
+const { post, alternates } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} alternates={alternates}>
 	<Content />
 </BlogPost>

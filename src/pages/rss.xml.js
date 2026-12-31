@@ -1,16 +1,5 @@
-import { getCollection } from 'astro:content';
-import rss from '@astrojs/rss';
-import { SITE_DESCRIPTION, SITE_TITLE, url } from '../consts';
+import { feed } from '../feed.js';
 
-export async function GET(context) {
-	const posts = await getCollection('blog');
-	return rss({
-		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
-		site: new URL(url(), context.site).href,
-		items: posts.map((post) => ({
-			...post.data,
-			link: url(`${post.id}/`),
-		})),
-	});
-}
+// /blog/rss.xml: the English posts (the address from before the translations).
+// The Chinese feeds are src/pages/[lang]/rss.xml.js.
+export const GET = (context) => feed(context, 'en');

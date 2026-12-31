@@ -1,0 +1,87 @@
+---
+// Links to this page in the other languages: EN, 简 (Simplified), 繁
+// (Traditional). A click saves the choice in localStorage
+// 'prijsvink.lang.v1', the key www.prijsvink.xyz uses, so the main site and
+// the blog stay in the same language. See the script in BaseHead.astro.
+import { LANG_NAME, LANG_TAG, LOCALES, TEXT, pageLocale, type Locale } from '../i18n';
+
+interface Props {
+	alternates?: Partial<Record<Locale, string>>;
+}
+
+const { alternates = {} } = Astro.props;
+const locale = pageLocale(Astro.currentLocale);
+const options = LOCALES.filter((l) => alternates[l]);
+---
+
+{
+	options.length > 1 && (
+		<div class="lang-switch" role="group" aria-label={TEXT[locale].language}>
+			{options.map((l) => (
+				<a
+					href={alternates[l]}
+					hreflang={LANG_TAG[l]}
+					lang={LANG_TAG[l]}
+					data-lang={LANG_TAG[l]}
+					title={LANG_NAME[l].name}
+					aria-label={LANG_NAME[l].name}
+					aria-current={l === locale ? 'true' : undefined}
+				>
+					{LANG_NAME[l].short}
+				</a>
+			))}
+		</div>
+	)
+}
+
+<script>
+	const KEY = 'prijsvink.lang.v1';
+	for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang-switch a[data-lang]')) {
+		link.addEventListener('click', () => {
+			const lang = link.dataset.lang!;
+			try {
+				// English is what Dutch visitors read on the blog: keep their
+				// Dutch choice for the main site.
+				if (lang === 'en' && localStorage.getItem(KEY) === 'nl') return;
+				localStorage.setItem(KEY, lang);
+			} catch {
+				// Storage blocked: the link still opens the page.
+			}
+		});
+	}
+</script>
+
+<style>
+	.lang-switch {
+		display: inline-flex;
+		gap: 2px;
+		padding: 2px;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 999px;
+		background: #fff;
+		font-size: 0.8em;
+	}
+	.lang-switch a {
+		min-width: 2.2em;
+		padding: 4px 8px;
+		border: 0;
+		border-radius: 999px;
+		color: rgb(var(--black));
+		text-align: center;
+		text-decoration: none;
+		font-weight: 700;
+	}
+	.lang-switch a:hover {
+		color: var(--accent);
+	}
+	@media (max-width: 600px) {
+		.lang-switch a {
+			min-width: 0;
+			padding: 4px 7px;
+		}
+	}
+	.lang-switch a[aria-current='true'] {
+		background: var(--accent);
+		color: #fff;
+	}
+</style>

@@ -1,0 +1,11 @@
+---
+import PostIndex from '../../layouts/PostIndex.astro';
+import { DEFAULT_LOCALE, LOCALES } from '../../i18n';
+
+// /blog/zh-hans/ and /blog/zh-hant/. English is /blog/ (src/pages/index.astro).
+export function getStaticPaths() {
+	return LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((lang) => ({ params: { lang } }));
+}
+---
+
+<PostIndex />
